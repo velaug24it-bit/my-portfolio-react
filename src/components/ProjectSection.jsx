@@ -55,7 +55,7 @@ const ProjectsSection = () => {
       tags: ['React', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS', 'JWT'],
       image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
       github: 'https://github.com/velaug24it-bit/FreelanceFlow',
-      live: 'https://vrinnovation.online/'
+      live: 'https://freelanceflow.vrinnovation.online/'
     },
     {
       id: 6,
