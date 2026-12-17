@@ -1,7 +1,7 @@
 // src/components/Navbar.jsx
 import React, { useState, useEffect } from 'react';
 import './Navbar.css';
-import resume from '../assets/resume.pdf';
+import resume from '../assets/Velraj_A_Resume_With_Photo.pdf';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
