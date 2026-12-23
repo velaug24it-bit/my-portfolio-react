@@ -1,4 +1,9 @@
 /* src/App.css */
+:root {
+  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -10,17 +15,52 @@ html {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
   overflow-x: hidden;
+  background: #090b11;
+  color: #e2e8f0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-body);
 }
 
 .App {
   overflow-x: hidden;
+  position: relative;
+}
+
+/* Cinematic Scroll Progress Rail */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1200;
+  background: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #38bdf8 0%, #a855f7 52%, #fb923c 100%);
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
+  will-change: transform;
 }
 
 /* Custom Scrollbar */
@@ -29,7 +69,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #090b11;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -43,11 +83,135 @@ body {
 
 /* Selection Color */
 ::selection {
-  background: rgba(56, 189, 248, 0.3);
+  background: rgba(168, 85, 247, 0.35);
   color: white;
+}
+
+/* Shared Section Layout & Headers */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, #ffffff, #cbd5e1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: #94a3b8;
+  margin-bottom: 18px;
+}
+
+.title-line {
+  width: 76px;
+  height: 4px;
+  background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  .section-header {
+    margin-bottom: 38px;
+  }
+
+  .section-subtitle {
+    font-size: 0.96rem;
+  }
 }
 
 /* Smooth Transitions */
 section {
-  transition: all 0.3s ease;
+  position: relative;
+  transition: opacity 0.4s ease;
+}
+
+/* Cinematic Scroll Reveal Engine */
+[data-reveal] {
+  opacity: 0;
+  will-change: opacity, transform, filter, clip-path;
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="up"] {
+  transform: translate3d(0, 40px, 0) scale(0.985);
+  filter: blur(6px);
+}
+
+[data-reveal="left"] {
+  transform: translate3d(-44px, 0, 0);
+  filter: blur(5px);
+}
+
+[data-reveal="right"] {
+  transform: translate3d(44px, 0, 0);
+  filter: blur(5px);
+}
+
+[data-reveal="scale"] {
+  transform: translate3d(0, 26px, 0) scale(0.93);
+  filter: blur(8px);
+}
+
+[data-reveal="clip"] {
+  transform: translate3d(0, 24px, 0);
+  clip-path: inset(0 0 100% 0);
+}
+
+[data-reveal="line"] {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+  clip-path: inset(0 0 0% 0);
+}
+
+[data-reveal].is-settled {
+  transition-delay: 0ms !important;
+  transition-duration: 0.35s;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

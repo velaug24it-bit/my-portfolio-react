@@ -1,5 +1,15 @@
 // src/components/ContactSection.jsx
 import React, { useState } from 'react';
+import {
+  FaMapMarkerAlt,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaPaperPlane,
+  FaGithub,
+  FaLinkedinIn,
+  FaInstagram,
+  FaCheckCircle,
+} from 'react-icons/fa';
 import './ContactSection.css';
 
 const ContactSection = () => {
@@ -7,7 +17,7 @@ const ContactSection = () => {
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -17,9 +27,9 @@ const ContactSection = () => {
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
-    setError(''); // Clear error when user starts typing
+    setError('');
   };
 
   const handleSubmit = async (e) => {
@@ -38,25 +48,23 @@ const ContactSection = () => {
           email: formData.email,
           subject: formData.subject,
           message: formData.message,
-          _replyto: formData.email, // For reply-to email
-          _subject: `Portfolio Contact: ${formData.subject}`
-        })
+          _replyto: formData.email,
+          _subject: `Portfolio Contact: ${formData.subject}`,
+        }),
       });
 
       if (response.ok) {
         setIsSubmitted(true);
-        // Reset form
         setFormData({
           name: '',
           email: '',
           subject: '',
-          message: ''
+          message: '',
         });
-        
-        // Reset success message after 5 seconds
+
         setTimeout(() => {
           setIsSubmitted(false);
-        }, 5000);
+        }, 6000);
       } else {
         throw new Error('Failed to send message');
       }
@@ -70,95 +78,183 @@ const ContactSection = () => {
 
   return (
     <section id="contact" className="contact-section">
-      <div className="container">
-        <div className="section-header">
+      <div className="contact-ambient-glow contact-glow-cyan" aria-hidden="true"></div>
+      <div className="contact-ambient-glow contact-glow-violet" aria-hidden="true"></div>
+
+      <div className="container contact-wrapper">
+        <div className="section-header" data-reveal="up">
           <h2 className="section-title">Get In Touch</h2>
-          <p className="section-subtitle">Let's discuss your next project</p>
+          <p className="section-subtitle">
+            Let&apos;s collaborate on web apps, AI solutions, or your next big idea
+          </p>
           <div className="title-line"></div>
         </div>
 
         <div className="contact-content">
           <div className="contact-info">
-            <div className="info-card">
-              <div className="info-icon">📍</div>
-              <div className="info-content">
-                <h4>Location</h4>
-                <p>Tamilnadu, India</p>
-                <a 
-                  href="https://maps.google.com/?q=Tamilnadu,India" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="info-link"
-                >
-                  View on Map →
-                </a>
+            <div className="contact-intro-card" data-reveal="left" style={{ '--reveal-delay': '60ms' }}>
+              <div className="availability-pill">
+                <span className="status-dot" aria-hidden="true"></span>
+                Available for Internships &amp; Projects
               </div>
+              <h3>Let&apos;s build something meaningful together</h3>
+              <p>
+                Whether you have a project opportunity, hackathon collaboration, or
+                internship inquiry, feel free to reach out directly.
+              </p>
             </div>
 
-            <div className="info-card">
-              <div className="info-icon">📱</div>
+            <a
+              href="https://maps.google.com/?q=Tirunelveli,Tamilnadu,India"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="info-card"
+              data-reveal="left"
+              style={{ '--reveal-delay': '130ms' }}
+            >
+              <div className="info-icon-box">
+                <FaMapMarkerAlt />
+              </div>
+              <div className="info-content">
+                <h4>Location</h4>
+                <p>Tamil Nadu, India</p>
+                <span className="info-link">View on Map →</span>
+              </div>
+            </a>
+
+            <a
+              href="tel:+919840994649"
+              className="info-card"
+              data-reveal="left"
+              style={{ '--reveal-delay': '200ms' }}
+            >
+              <div className="info-icon-box">
+                <FaPhoneAlt />
+              </div>
               <div className="info-content">
                 <h4>Phone</h4>
                 <p>+91 98409 94649</p>
-                <a href="tel:+919840994649" className="info-link">
-                  Call Now →
-                </a>
+                <span className="info-link">Call Now →</span>
               </div>
-            </div>
+            </a>
 
-            <div className="info-card">
-              <div className="info-icon">📧</div>
+            <a
+              href="mailto:velr012006@gmail.com"
+              className="info-card"
+              data-reveal="left"
+              style={{ '--reveal-delay': '270ms' }}
+            >
+              <div className="info-icon-box">
+                <FaEnvelope />
+              </div>
               <div className="info-content">
                 <h4>Email</h4>
                 <p>velr012006@gmail.com</p>
-                <a href="mailto:velr012006@gmail.com" className="info-link">
-                  Send Email →
+                <span className="info-link">Send Email →</span>
+              </div>
+            </a>
+
+            <div className="contact-socials" data-reveal="left" style={{ '--reveal-delay': '330ms' }}>
+              <span className="socials-label">Connect</span>
+              <div className="socials-row">
+                <a
+                  href="https://github.com/velaug24it-bit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="social-pill"
+                >
+                  <FaGithub />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/velraja018/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="social-pill"
+                >
+                  <FaLinkedinIn />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href="https://www.instagram.com/vel_raj_04/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="social-pill"
+                >
+                  <FaInstagram />
+                  <span>Instagram</span>
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="contact-form-container">
+          <div
+            className="contact-form-container"
+            data-reveal="right"
+            style={{ '--reveal-delay': '150ms' }}
+          >
+            <div className="form-header">
+              <h3>Send a Message</h3>
+              <span className="response-tag">Replies within 24h</span>
+            </div>
+
             {isSubmitted ? (
               <div className="success-message">
-                <div className="success-icon">✓</div>
+                <div className="success-icon">
+                  <FaCheckCircle />
+                </div>
                 <h3>Message Sent Successfully!</h3>
-                <p>Thank you for your message. I'll get back to you within 24 hours.</p>
-                <p className="success-note">
-                  Check your email for confirmation.
-                </p>
+                <p>Thank you for reaching out. I&apos;ll get back to you within 24 hours.</p>
+                <button
+                  type="button"
+                  className="reset-form-btn"
+                  onClick={() => setIsSubmitted(false)}
+                >
+                  Send Another Message
+                </button>
               </div>
             ) : (
               <form className="contact-form" onSubmit={handleSubmit}>
-                <div className="form-group">
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Your Name *"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    minLength="2"
-                    maxLength="50"
-                  />
+                <div className="form-row">
+                  <div className="form-group">
+                    <label htmlFor="contact-name">Your Name *</label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      name="name"
+                      placeholder="Vel Raj"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                      minLength="2"
+                      maxLength="50"
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="contact-email">Your Email *</label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      name="email"
+                      placeholder="you@example.com"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
                 </div>
 
                 <div className="form-group">
+                  <label htmlFor="contact-subject">Subject *</label>
                   <input
-                    type="email"
-                    name="email"
-                    placeholder="Your Email *"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-
-                <div className="form-group">
-                  <input
+                    id="contact-subject"
                     type="text"
                     name="subject"
-                    placeholder="Subject *"
+                    placeholder="Project collaboration or opportunity"
                     value={formData.subject}
                     onChange={handleChange}
                     required
@@ -168,10 +264,12 @@ const ContactSection = () => {
                 </div>
 
                 <div className="form-group">
+                  <label htmlFor="contact-message">Message *</label>
                   <textarea
+                    id="contact-message"
                     name="message"
-                    placeholder="Your Message *"
-                    rows="6"
+                    placeholder="Tell me about your project, timeline, or idea..."
+                    rows="5"
                     value={formData.message}
                     onChange={handleChange}
                     required
@@ -182,26 +280,27 @@ const ContactSection = () => {
 
                 {error && (
                   <div className="error-message">
-                    <span className="error-icon">⚠️</span>
+                    <span className="error-icon">!</span>
                     {error}
                   </div>
                 )}
 
-                <button 
-                  type="submit" 
-                  className="submit-btn"
-                  disabled={isSubmitting}
-                >
+                <button type="submit" className="submit-btn" disabled={isSubmitting}>
                   {isSubmitting ? (
                     <>
                       <span className="spinner"></span>
                       Sending...
                     </>
-                  ) : 'Send Message'}
+                  ) : (
+                    <>
+                      <FaPaperPlane className="submit-icon" />
+                      Send Message
+                    </>
+                  )}
                 </button>
 
                 <p className="form-note">
-                  * Required fields. Your data is secure and will only be used to respond to your inquiry.
+                  * Required fields. Your details are used only to reply to your inquiry.
                 </p>
               </form>
             )}

@@ -6,19 +6,19 @@ import resume from '../assets/Velraj_A_Resume_With_Photo.pdf';
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState('hero');
 
   // Handle scroll effect
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
       
-      const sections = ['home', 'about', 'projects', 'certificates', 'contact'];
+      const sections = ['hero', 'about', 'projects', 'certificates', 'contact'];
       const currentSection = sections.find(section => {
         const element = document.getElementById(section);
         if (element) {
           const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
+          return rect.top <= 120 && rect.bottom >= 120;
         }
         return false;
       });
@@ -52,7 +52,7 @@ const Navbar = () => {
       top: 0,
       behavior: 'smooth'
     });
-    setActiveSection('home');
+    setActiveSection('hero');
     setIsMenuOpen(false);
   };
 
@@ -81,7 +81,7 @@ const Navbar = () => {
         {/* Desktop Navigation - Centered */}
         <div className="nav-links">
           <button 
-            className={`nav-link ${activeSection === 'home' ? 'active' : ''}`}
+            className={`nav-link ${activeSection === 'hero' ? 'active' : ''}`}
             onClick={() => scrollToSection('hero')}
           >
             Home
@@ -145,7 +145,7 @@ const Navbar = () => {
           </button>
           
           <button 
-            className={`mobile-link ${activeSection === 'home' ? 'active' : ''}`}
+            className={`mobile-link ${activeSection === 'hero' ? 'active' : ''}`}
             onClick={() => { scrollToSection('hero'); setIsMenuOpen(false); }}
           >
             Home

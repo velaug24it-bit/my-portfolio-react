@@ -28,16 +28,6 @@ const ProjectsSection = () => {
       live: 'https://plantdiseaseidentification-0vss.onrender.com/'
     },
     {
-      id: 3,
-      title: 'Oil Spill Detection',
-      category: 'ai',
-      description: 'Computer vision system for detecting oil spills in satellite imagery using machine learning algorithms. Features real-time monitoring and alert system.',
-      tags: ['Python', 'OpenCV', 'YOLO', 'React', 'Node.js', 'MongoDB'],
-      image: 'https://images.unsplash.com/photo-1676827274623-01f89ce12e01?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDh8fG9pbCUyMHNwaWxsJTIwZGV0ZWN0aW9ufGVufDB8fDB8fHww',
-      github: 'https://github.com/velaug24it-bit/oil-spil-detection',
-      live: 'https://oil-spill-detector.vercel.app'
-    },
-    {
       id: 4,
       title: 'MediReact - Healthcare App',
       category: 'fullstack',
@@ -125,13 +115,13 @@ const ProjectsSection = () => {
   return (
     <section id="projects" className="projects-section">
       <div className="container">
-        <div className="section-header">
+        <div className="section-header" data-reveal="up">
           <h2 className="section-title">My Projects</h2>
           <p className="section-subtitle">A showcase of my latest web and AI-driven solutions</p>
           <div className="title-line"></div>
         </div>
 
-        <div className="projects-filter">
+        <div className="projects-filter" data-reveal="up" style={{ '--reveal-delay': '100ms' }}>
           {categories.map(category => (
             <button
               key={category.id}
@@ -144,8 +134,13 @@ const ProjectsSection = () => {
         </div>
 
         <div className="projects-grid">
-          {filteredProjects.map(project => (
-            <div key={project.id} className="project-card">
+          {filteredProjects.map((project, index) => (
+            <div
+              key={`${activeFilter}-${project.id}`}
+              className="project-card"
+              data-reveal="up"
+              style={{ '--reveal-delay': `${(index % 3) * 90}ms` }}
+            >
               <div className="project-image">
                 <img src={project.image} alt={project.title} />
                 <div className="project-overlay">
@@ -207,7 +202,7 @@ const ProjectsSection = () => {
           ))}
         </div>
 
-        <div className="projects-cta">
+        <div className="projects-cta" data-reveal="up" style={{ '--reveal-delay': '120ms' }}>
           <p>Explore my GitHub for more projects, APIs, and machine learning experiments.</p>
           <button
             className="btn btn-primary"

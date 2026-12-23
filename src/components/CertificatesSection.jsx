@@ -1,11 +1,11 @@
 // src/components/CertificatesSection.jsx
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import './CertificatesSection.css';
-import { 
-  FaNetworkWired, 
-  FaDatabase, 
-  FaPython, 
-  FaTrophy 
+import {
+  FaNetworkWired,
+  FaDatabase,
+  FaPython,
+  FaTrophy
 } from "react-icons/fa";
 import networkingCert from "../assets/certificates/networking.pdf";
 import mongodbCert from "../assets/certificates/mongodb certificate - Copy.pdf";
@@ -24,78 +24,78 @@ const CertificatesSection = () => {
   const autoScrollIntervalRef = useRef(null);
   const scrollSpeed = 1; // pixels per frame (adjust as needed)
 
- const certificates = [
-  {
-    id: 1,
-    title: 'Networking Basics',
-    issuer: 'CISCO',
-    date: '2024',
-    credential: 'View Certificate',
-    link: networkingCert,
-    icon: <FaNetworkWired />,
-    category: 'networking'
-  },
-  {
-    id: 2,
-    title: 'MongoDB',
-    issuer: 'MongoDB',
-    date: '2025',
-    credential: 'View Certificate',
-    link: mongodbCert,
-    icon: <FaDatabase />,
-    category: 'backend'
-  },
-  {
-    id: 3,
-    title: 'Python Data Science',
-    issuer: 'NPTEL',
-    date: '2025',
-    credential: 'View Certificate',
-    link: pythonCert,
-    icon: <FaPython />,
-    category: 'data'
-  },
-  {
-    id: 4,
-    title: 'PROJECT EXPO WINNER',
-    issuer: 'FRANCIS XAVIER ENGINEERING COLLEGE',
-    date: '2024',
-    credential: 'View Certificate',
-    link: aatralCert,
-    icon: <FaTrophy />,
-    category: 'competition'
-  },
-  {
-    id: 5,
-    title: 'PROJECT EXPO',
-    issuer: 'GOVERNMENT ENGINEERING COLLEGE',
-    date: '2024',
-    credential: 'View Certificate',
-    link: kalamCert,
-    icon: <FaTrophy />,
-    category: 'competition'
-  },
-  {
-    id: 6,
-    title: 'Internship Completion',
-    issuer: 'HIG AI Automation LLP',
-    date: '2025',
-    credential: 'View Certificate',
-    link: internshipCert,
-    icon: <FaTrophy />,
-    category: 'experience'
-  }
-];
+  const certificates = [
+    {
+      id: 1,
+      title: 'Networking Basics',
+      issuer: 'CISCO',
+      date: '2024',
+      credential: 'View Certificate',
+      link: networkingCert,
+      icon: <FaNetworkWired />,
+      category: 'networking'
+    },
+    {
+      id: 2,
+      title: 'MongoDB',
+      issuer: 'MongoDB',
+      date: '2025',
+      credential: 'View Certificate',
+      link: mongodbCert,
+      icon: <FaDatabase />,
+      category: 'backend'
+    },
+    {
+      id: 3,
+      title: 'Python Data Science',
+      issuer: 'NPTEL',
+      date: '2025',
+      credential: 'View Certificate',
+      link: pythonCert,
+      icon: <FaPython />,
+      category: 'data'
+    },
+    {
+      id: 4,
+      title: 'PROJECT EXPO WINNER',
+      issuer: 'FRANCIS XAVIER ENGINEERING COLLEGE',
+      date: '2024',
+      credential: 'View Certificate',
+      link: aatralCert,
+      icon: <FaTrophy />,
+      category: 'competition'
+    },
+    {
+      id: 5,
+      title: 'PROJECT EXPO',
+      issuer: 'GOVERNMENT ENGINEERING COLLEGE',
+      date: '2024',
+      credential: 'View Certificate',
+      link: kalamCert,
+      icon: <FaTrophy />,
+      category: 'competition'
+    },
+    {
+      id: 6,
+      title: 'Internship Completion',
+      issuer: 'HIG AI Automation LLP',
+      date: '2025',
+      credential: 'View Certificate',
+      link: internshipCert,
+      icon: <FaTrophy />,
+      category: 'experience'
+    }
+  ];
 
 
-const categories = [
-  { id: 'all', name: 'All Certificates' },
-  { id: 'networking', name: 'Networking' },
-  { id: 'backend', name: 'Backend' },
-  { id: 'data', name: 'Data Science' },
-  { id: 'competition', name: 'Competitions' },
-  { id: 'experience', name: 'Experience' }
-];
+  const categories = [
+    { id: 'all', name: 'All Certificates' },
+    { id: 'networking', name: 'Networking' },
+    { id: 'backend', name: 'Backend' },
+    { id: 'data', name: 'Data Science' },
+    { id: 'competition', name: 'Competitions' },
+    { id: 'experience', name: 'Experience' }
+  ];
 
 
   const achievements = [
@@ -106,8 +106,8 @@ const categories = [
   ];
 
   // Filter certificates based on active filter
-  const filteredCertificates = activeFilter === 'all' 
-    ? certificates 
+  const filteredCertificates = activeFilter === 'all'
+    ? certificates
     : certificates.filter(cert => cert.category === activeFilter);
 
   // ✅ FIXED: Wrap auto-scroll functions in useCallback
@@ -118,7 +118,7 @@ const categories = [
       if (scrollContainerRef.current) {
         const container = scrollContainerRef.current;
         const maxScroll = container.scrollWidth - container.clientWidth;
-        
+
         if (container.scrollLeft >= maxScroll) {
           // Reset to start when reaching the end
           container.scrollTo({ left: 0, behavior: 'smooth' });
@@ -196,13 +196,13 @@ const categories = [
   return (
     <section id="certificates" className="certificates-section">
       <div className="container">
-        <div className="section-header">
+        <div className="section-header" data-reveal="up">
           <h2 className="section-title">Certifications & Achievements</h2>
           <p className="section-subtitle">Professional credentials and milestones</p>
           <div className="title-line"></div>
         </div>
 
-        <div className="achievements-grid">
+        <div className="achievements-grid" data-reveal="up" style={{ '--reveal-delay': '100ms' }}>
           {achievements.map((achievement, index) => (
             <div key={index} className="achievement-card">
               <div className="achievement-number">{achievement.number}</div>
@@ -212,12 +212,12 @@ const categories = [
         </div>
 
         {/* Auto-scroll controls */}
-        <div className="scroll-controls">
+        <div className="scroll-controls" data-reveal="up" style={{ '--reveal-delay': '160ms' }}>
           <div className="scroll-status">
             <span className={`status-indicator ${isAutoScrolling ? 'active' : 'paused'}`}>
               {isAutoScrolling ? 'Auto-scrolling: ON' : 'Auto-scrolling: PAUSED'}
             </span>
-            <button 
+            <button
               className="toggle-scroll-btn"
               onClick={toggleAutoScroll}
               title={isAutoScrolling ? 'Pause auto-scroll' : 'Start auto-scroll'}
@@ -225,16 +225,16 @@ const categories = [
               {isAutoScrolling ? '⏸️ Pause' : '▶️ Play'}
             </button>
           </div>
-          
+
           <div className="manual-scroll-buttons">
-            <button 
+            <button
               className="scroll-btn left-btn"
               onClick={scrollLeft}
               title="Scroll left"
             >
               ←
             </button>
-            <button 
+            <button
               className="scroll-btn right-btn"
               onClick={scrollRight}
               title="Scroll right"
@@ -245,7 +245,7 @@ const categories = [
         </div>
 
         {/* Filter buttons */}
-        <div className="certificates-filter">
+        <div className="certificates-filter" data-reveal="up" style={{ '--reveal-delay': '200ms' }}>
           {categories.map(category => (
             <button
               key={category.id}
@@ -258,21 +258,23 @@ const categories = [
         </div>
 
         {/* Scrollable certificates container */}
-        <div 
+        <div
           className="certificates-scroll-container"
+          data-reveal="scale"
+          style={{ '--reveal-delay': '240ms' }}
           ref={scrollContainerRef}
           onMouseEnter={() => setIsHovering(true)}
           onMouseLeave={() => setIsHovering(false)}
         >
           <div className="certificates-scroll-content">
             {filteredCertificates.map(cert => (
-              <div 
-                key={cert.id} 
+              <div
+                key={cert.id}
                 className="certificate-card"
                 onClick={toggleAutoScroll} // Click on card also toggles scrolling
               >
                 <div className="certificate-icon">
-                <div className="icon">{cert.icon}</div>
+                  <div className="icon">{cert.icon}</div>
 
                 </div>
                 <div className="certificate-content">
@@ -284,13 +286,13 @@ const categories = [
                   <p className="certificate-description">
                     Validated skills in {cert.category} architecture and development best practices
                   </p>
-                 <a 
-  href={cert.link}
-  target="_blank"
-  rel="noopener noreferrer"
->
-  View Certificate →
-</a>
+                  <a
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View Certificate →
+                  </a>
 
                 </div>
                 <div className="certificate-badge">
@@ -307,13 +309,13 @@ const categories = [
         {/* Scroll progress indicator */}
         <div className="scroll-progress">
           <div className="progress-bar">
-            <div 
-              className="progress-fill" 
-              style={{ 
-                width: scrollContainerRef.current 
-                  ? `${(scrollContainerRef.current.scrollLeft / 
-                      (scrollContainerRef.current.scrollWidth - scrollContainerRef.current.clientWidth)) * 100 || 0}%` 
-                  : '0%' 
+            <div
+              className="progress-fill"
+              style={{
+                width: scrollContainerRef.current
+                  ? `${(scrollContainerRef.current.scrollLeft /
+                    (scrollContainerRef.current.scrollWidth - scrollContainerRef.current.clientWidth)) * 100 || 0}%`
+                  : '0%'
               }}
             ></div>
           </div>
@@ -322,7 +324,7 @@ const categories = [
           </div>
         </div>
 
-        <div className="skills-summary">
+        <div className="skills-summary" data-reveal="up" style={{ '--reveal-delay': '160ms' }}>
           <div className="summary-card">
             <h3>Technical Expertise</h3>
             <div className="expertise-list">
@@ -334,7 +336,7 @@ const categories = [
                 <span className="expertise-category">Backend:</span>
                 <span className="expertise-skills">Node.js, Python, Java</span>
               </div>
-             
+
               <div className="expertise-item">
                 <span className="expertise-category">Database:</span>
                 <span className="expertise-skills">MongoDB, Firebase</span>
