@@ -250,7 +250,23 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 15px;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.certificate-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  margin-bottom: 12px;
+}
+
+.certificate-location svg {
+  color: #a855f7;
+  font-size: 0.82rem;
+  flex-shrink: 0;
 }
 
 .issuer {
@@ -306,6 +322,10 @@
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.5px;
+}
+
+.badge-text.badge-award {
+  background: linear-gradient(90deg, #8b5cf6, #ec4899, #fb923c);
 }
 
 /* Scroll Progress */
