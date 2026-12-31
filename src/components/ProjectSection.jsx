@@ -76,6 +76,36 @@ const ProjectsSection = () => {
       image: 'https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
       github: 'https://github.com/velaug24it-bit',
       live: 'https://pandemic-through-time-3xav.onrender.com'
+    },
+    {
+      id: 9,
+      title: 'Supermarket E-Commerce Platform',
+      category: 'fullstack',
+      description: 'A complete e-commerce website built for a supermarket with product categories, search, shopping cart, checkout flow, and order management.',
+      tags: ['React', 'Node.js', 'Full Stack', 'E-Commerce', 'Cart & Checkout'],
+      image: 'https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=600&q=80',
+      github: 'https://github.com/velaug24it-bit/Ecommerce-Site',
+      live: 'https://ecommerce-site-qtof.onrender.com'
+    },
+    {
+      id: 10,
+      title: 'Multi-Shop ERP SaaS & POS Platform',
+      category: 'fullstack',
+      description: 'An ERP SaaS and Point of Sale (POS) web platform designed for multiple types of shops with billing, inventory tracking, and role-based login.',
+      tags: ['ERP', 'SaaS', 'POS', 'Inventory', 'Multi-Store', 'Full Stack'],
+      image: 'https://images.unsplash.com/photo-1556742212-5b321f3c261b?auto=format&fit=crop&w=600&q=80',
+      github: 'https://github.com/velaug24it-bit/shop',
+      live: 'https://shop-1-jrmo.onrender.com/login'
+    },
+    {
+      id: 11,
+      title: 'GATE Exam Preparation Portal',
+      category: 'frontend',
+      description: 'A dedicated GATE exam preparation website providing structured study resources, subject-wise practice, and progress tracking for engineering aspirants.',
+      tags: ['React', 'JavaScript', 'EdTech', 'Practice Portal', 'Responsive UI'],
+      image: 'https://plus.unsplash.com/premium_photo-1677187301660-5e557d9c0724?auto=format&fit=crop&w=600&q=80',
+      github: 'https://github.com/velaug24it-bit/gate',
+      live: 'https://gate-1-wvc5.onrender.com/'
     }
   ];
 

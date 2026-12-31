@@ -242,7 +242,7 @@ const CATEGORIES = [
 ];
 
 const ACHIEVEMENTS = [
-  { number: '7+', label: 'Projects Completed' },
+  { number: '10+', label: 'Projects Completed' },
   { number: '6+', label: 'Hackathon & Expo Awards' },
   { number: '9.3', label: 'Current CGPA / 10' },
   { number: '14', label: 'Certificates' }

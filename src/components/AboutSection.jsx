@@ -18,7 +18,7 @@ const STATS = [
     tone: 'amber',
   },
   {
-    target: 7,
+    target: 10,
     decimals: 0,
     suffix: '+',
     label: 'Projects built',
