@@ -38,7 +38,7 @@ const ContactSection = () => {
     setError('');
 
     try {
-      const response = await fetch('https://formspree.io/f/xlgevnrk', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -48,10 +48,10 @@ const ContactSection = () => {
           email: formData.email,
           subject: formData.subject,
           message: formData.message,
-          _replyto: formData.email,
-          _subject: `Portfolio Contact: ${formData.subject}`,
         }),
       });
+
+      const data = await response.json().catch(() => ({}));
 
       if (response.ok) {
         setIsSubmitted(true);
@@ -66,10 +66,10 @@ const ContactSection = () => {
           setIsSubmitted(false);
         }, 6000);
       } else {
-        throw new Error('Failed to send message');
+        throw new Error(data.error || 'Failed to send message');
       }
     } catch (err) {
-      setError('Failed to send message. Please try again later.');
+      setError(err.message || 'Failed to send message. Please try again later.');
       console.error('Form submission error:', err);
     } finally {
       setIsSubmitting(false);

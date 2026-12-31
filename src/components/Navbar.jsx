@@ -1,7 +1,9 @@
 // src/components/Navbar.jsx
 import React, { useState, useEffect } from 'react';
+import { FaCube } from 'react-icons/fa';
 import './Navbar.css';
 import resume from '../assets/Velraj_A_Resume_With_Photo.pdf';
+import { open3DPortfolio } from '../config/portfolioLinks';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -13,7 +15,7 @@ const Navbar = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
       
-      const sections = ['hero', 'about', 'projects', 'certificates', 'contact'];
+      const sections = ['hero', 'about', 'skills', 'projects', 'certificates', 'contact'];
       const currentSection = sections.find(section => {
         const element = document.getElementById(section);
         if (element) {
@@ -93,6 +95,12 @@ const Navbar = () => {
             About
           </button>
           <button 
+            className={`nav-link ${activeSection === 'skills' ? 'active' : ''}`}
+            onClick={() => scrollToSection('skills')}
+          >
+            Skills
+          </button>
+          <button 
             className={`nav-link ${activeSection === 'projects' ? 'active' : ''}`}
             onClick={() => scrollToSection('projects')}
           >
@@ -112,8 +120,18 @@ const Navbar = () => {
           </button>
         </div>
 
-        {/* Resume Button - Right */}
+        {/* Right Actions */}
         <div className="nav-right">
+          <button
+            type="button"
+            className="nav-3d-btn"
+            onClick={open3DPortfolio}
+            title="Launch 3D Cinematic Portfolio"
+          >
+            <FaCube className="cube-icon" />
+            <span>3D View</span>
+          </button>
+
           <button 
             className="nav-resume-btn"
             onClick={handleResumeDownload}
@@ -157,6 +175,12 @@ const Navbar = () => {
             About
           </button>
           <button 
+            className={`mobile-link ${activeSection === 'skills' ? 'active' : ''}`}
+            onClick={() => { scrollToSection('skills'); setIsMenuOpen(false); }}
+          >
+            Skills
+          </button>
+          <button 
             className={`mobile-link ${activeSection === 'projects' ? 'active' : ''}`}
             onClick={() => { scrollToSection('projects'); setIsMenuOpen(false); }}
           >
@@ -175,6 +199,16 @@ const Navbar = () => {
             Contact
           </button>
           
+          <button
+            type="button"
+            className="mobile-3d-btn"
+            onClick={() => { open3DPortfolio(); setIsMenuOpen(false); }}
+            title="Launch 3D Cinematic Portfolio"
+          >
+            <FaCube className="cube-icon" />
+            <span>3D Cinematic View</span>
+          </button>
+
           <button 
             className="mobile-resume-btn"
             onClick={() => { handleResumeDownload(); setIsMenuOpen(false); }}

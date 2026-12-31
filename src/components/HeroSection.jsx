@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { FaCube } from 'react-icons/fa';
 import './HeroSection.css';
 import profileImage from '../assets/IMG_2843.PNG';
+import { open3DPortfolio } from '../config/portfolioLinks';
 
 const ROLES = [
   'Full Stack Developer',
@@ -61,6 +63,14 @@ const HeroSection = () => {
           <div className="hero-buttons">
             <a href="#projects" className="btn btn-primary">View My Work</a>
             <a href="#contact" className="btn btn-secondary">Get In Touch</a>
+            <button
+              type="button"
+              className="btn btn-3d"
+              onClick={open3DPortfolio}
+            >
+              <FaCube />
+              <span>3D Experience</span>
+            </button>
           </div>
         </div>
         <div className="hero-image">

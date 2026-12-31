@@ -179,6 +179,24 @@
   transform: translateY(-3px);
 }
 
+.hero-buttons .btn-3d {
+  background: rgba(168, 85, 247, 0.14);
+  color: #f8fafc;
+  border: 2px solid rgba(168, 85, 247, 0.6);
+  gap: 8px;
+}
+
+.hero-buttons .btn-3d svg {
+  color: #c084fc;
+}
+
+.hero-buttons .btn-3d:hover {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.3));
+  border-color: #38bdf8;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(168, 85, 247, 0.3);
+}
+
 /* Clean Circular Image like in screenshot */
 .hero-image {
   display: flex;

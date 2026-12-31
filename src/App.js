@@ -4,6 +4,7 @@ import './App.css';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
+import SkillsSection from './components/SkillsSection';
 import ProjectSection from './components/ProjectSection';
 import CertificatesSection from './components/CertificatesSection';
 import ContactSection from './components/ContactSection';
@@ -91,6 +92,7 @@ function App() {
       <Navbar />
       <HeroSection />
       <AboutSection />
+      <SkillsSection />
       <ProjectSection />
       <CertificatesSection />
       <ContactSection />
